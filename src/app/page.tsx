@@ -214,7 +214,7 @@ function Reassurance() {
   ];
 
   return (
-    <section className="bg-shell py-20 md:py-24">
+    <section className="bg-shell/55 py-20 md:py-24">
       <div className="container-page grid gap-10 md:grid-cols-3">
         {items.map((item) => (
           <div key={item.title}>
