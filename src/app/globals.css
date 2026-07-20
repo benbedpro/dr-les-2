@@ -1,18 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  /* Palette — reprise du logo de la marque : rose sur fond clair.
-     Deux roses volontairement distincts : le vif pour les aplats et les
-     boutons, le sombre pour le texte — le rose vif sur fond clair passe
-     sous le seuil de contraste lisible. */
-  /* Principe repris des affiches de la marque : une page franchement rose,
-     des contenus en blanc qui s'en détachent. C'est le contraste entre les
-     deux qui rend le fond visible — un rose trop pâle sous des cartes crème
-     ne se perçoit pas à l'écran. */
-  --color-rose-fond: #f7d5e6;
+  /* Palette reprise du logo : rose de marque sur fond clair.
+     Deux roses distincts pour les accents — le vif pour les aplats et les
+     boutons, le sombre pour le texte, car le vif sur fond clair passe sous
+     le seuil de contraste lisible.
+
+     Le fond de page est un rose léger, et les contenus sont en blanc : c'est
+     l'écart entre les deux qui rend la couleur perceptible à l'écran. */
+  --color-rose-fond: #fbe6ef;
   --color-cream: #ffffff;
-  --color-shell: #fbe8f1;
-  --color-sand: #ecbcd5;
+  --color-shell: #fdf0f6;
+  --color-sand: #f0cadd;
   --color-ink: #2e1f27;
   --color-ink-soft: #6e5a63;
   --color-clay: #d9227a;
@@ -21,7 +20,10 @@
   --color-sage: #8fa98b;
   --color-gold: #c9a227;
 
-  --color-background: var(--color-cream);
+  /* Le <body> porte la classe utilitaire `bg-background`, qui l'emporte sur
+     toute règle de base : ce token doit donc pointer sur le fond de page,
+     pas sur la couleur des surfaces. */
+  --color-background: var(--color-rose-fond);
   --color-foreground: var(--color-ink);
   --color-muted: var(--color-ink-soft);
   --color-border: var(--color-sand);

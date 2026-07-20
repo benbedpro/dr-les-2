@@ -23,6 +23,7 @@ export const navigation = [
   { href: "/boutique/sublimation", label: "Sublimation" },
   { href: "/boutique/fleurs-deco", label: "Ours & déco" },
   { href: "/sur-mesure", label: "Sur mesure" },
+  { href: "/avis", label: "Avis" },
   { href: "/a-propos", label: "À propos" },
 ] as const;
 
@@ -36,6 +37,7 @@ export const footerLinks = {
   maison: [
     { href: "/a-propos", label: "À propos" },
     { href: "/sur-mesure", label: "Demande sur mesure" },
+    { href: "/avis", label: "Avis clients" },
     { href: "/contact", label: "Contact" },
     { href: "/faq", label: "Questions fréquentes" },
   ],
