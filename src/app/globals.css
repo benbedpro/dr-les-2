@@ -1,26 +1,111 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Palette — chaleureuse, artisanale, faite main */
+  --color-cream: #fbf7f2;
+  --color-shell: #f4ece3;
+  --color-sand: #e7dbcc;
+  --color-ink: #2b2724;
+  --color-ink-soft: #6b615a;
+  --color-clay: #c0705a;
+  --color-clay-dark: #a25742;
+  --color-blush: #e8b4a8;
+  --color-sage: #8a9a7b;
+  --color-gold: #c9a227;
+
+  --color-background: var(--color-cream);
+  --color-foreground: var(--color-ink);
+  --color-muted: var(--color-ink-soft);
+  --color-border: var(--color-sand);
+  --color-primary: var(--color-clay);
+  --color-primary-hover: var(--color-clay-dark);
+
+  /* Typographies */
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+
+  /* Rayons — arrondis généreux, cohérents avec l'univers artisanal */
+  --radius-card: 1.25rem;
+  --radius-pill: 999px;
+
+  /* Ombres douces, jamais dures */
+  --shadow-soft: 0 2px 8px rgb(43 39 36 / 0.04), 0 12px 32px rgb(43 39 36 / 0.06);
+  --shadow-lift: 0 4px 12px rgb(43 39 36 / 0.06), 0 20px 48px rgb(43 39 36 / 0.1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  /* Anneau de focus visible partout — accessibilité clavier */
+  :focus-visible {
+    outline: 2px solid var(--color-clay);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background-color: var(--color-blush);
+    color: var(--color-ink);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  /* Conteneur de page unifié */
+  .container-page {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+
+  /* Filet décoratif utilisé entre les sections */
+  .rule-soft {
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      var(--color-sand),
+      transparent
+    );
+  }
+}
+
+/* Respecte les préférences de mouvement réduit */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

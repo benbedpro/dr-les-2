@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000" role="img" aria-label="Visuel temporaire">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4E9DE"/><stop offset="1" stop-color="#B8C6A8"/></linearGradient></defs>
+<rect width="1000" height="1000" fill="url(#g)"/>
+<circle cx="194" cy="194" r="42" fill="#8A9A7B" opacity="0.12"/><circle cx="291" cy="345" r="27" fill="#8A9A7B" opacity="0.22"/><circle cx="388" cy="496" r="70" fill="#8A9A7B" opacity="0.32"/><circle cx="485" cy="647" r="55" fill="#8A9A7B" opacity="0.17"/><circle cx="582" cy="798" r="40" fill="#8A9A7B" opacity="0.27"/><circle cx="679" cy="189" r="83" fill="#8A9A7B" opacity="0.12"/><circle cx="776" cy="340" r="68" fill="#8A9A7B" opacity="0.22"/>
+</svg>

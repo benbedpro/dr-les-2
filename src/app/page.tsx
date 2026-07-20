@@ -1,65 +1,261 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ProductCard } from "@/components/product/product-card";
+import { ButtonLink } from "@/components/ui/button";
+import { Media } from "@/components/ui/media";
+import { getCollections, getFeaturedProducts } from "@/lib/products";
 
-export default function Home() {
+export default async function HomePage() {
+  const [collections, featured] = await Promise.all([
+    getCollections(),
+    getFeaturedProducts(4),
+  ]);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      <Hero />
+
+      <section
+        aria-labelledby="univers"
+        className="container-page scroll-mt-24 py-20 md:py-28"
+      >
+        <div className="max-w-2xl">
+          <p className="text-xs uppercase tracking-[0.2em] text-clay">
+            Prestations
+          </p>
+          <h2 id="univers" className="mt-3 text-3xl md:text-4xl">
+            Trois façons de personnaliser
+          </h2>
+          <p className="mt-4 text-base leading-relaxed text-ink-soft">
+            Chaque univers a sa technique et ses possibilités. Choisissez celui
+            qui correspond à votre projet — ou décrivez-le nous et nous le
+            créerons de zéro.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {collections.map((collection, index) => (
+            <Link
+              key={collection.handle}
+              href={`/boutique/${collection.handle}`}
+              className="group relative overflow-hidden rounded-card bg-shell"
+            >
+              <div className="relative aspect-[4/5]">
+                <Media
+                  image={collection.image}
+                  sizes="(min-width: 768px) 33vw, 100vw"
+                  priority={index === 0}
+                  className="transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-transparent" />
+              </div>
+
+              <div className="absolute inset-x-0 bottom-0 p-6">
+                <h3 className="font-display text-xl text-cream">
+                  {collection.title}
+                </h3>
+                <p className="mt-1.5 text-sm text-cream/85">
+                  {collection.tagline}
+                </p>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-sm text-cream">
+                  Découvrir
+                  <span
+                    aria-hidden="true"
+                    className="transition-transform duration-300 group-hover:translate-x-1"
+                  >
+                    →
+                  </span>
+                </span>
+              </div>
+            </Link>
+          ))}
         </div>
-      </main>
+      </section>
+
+      <div className="container-page">
+        <div className="rule-soft" />
+      </div>
+
+      <section
+        aria-labelledby="selection"
+        className="container-page py-20 md:py-28"
+      >
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="max-w-xl">
+            <p className="text-xs uppercase tracking-[0.2em] text-clay">
+              Sélection
+            </p>
+            <h2 id="selection" className="mt-3 text-3xl md:text-4xl">
+              Les créations du moment
+            </h2>
+          </div>
+          <ButtonLink href="/boutique" variant="secondary">
+            Voir toute la boutique
+          </ButtonLink>
+        </div>
+
+        <div className="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+          {featured.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      </section>
+
+      <Reassurance />
+      <CustomCallout />
+    </>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="relative overflow-hidden bg-shell">
+      {/* Halos décoratifs, purement visuels. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-blush/40 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-40 -left-24 h-96 w-96 rounded-full bg-sage/25 blur-3xl"
+      />
+
+      <div className="container-page relative grid items-center gap-12 py-20 md:py-28 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <p className="text-xs uppercase tracking-[0.2em] text-clay">
+            Fait main, à la commande
+          </p>
+          <h1 className="mt-5 text-4xl leading-[1.1] md:text-5xl lg:text-6xl">
+            Des accessoires qui portent
+            <span className="italic text-clay"> votre prénom</span>
+          </h1>
+          <p className="mt-6 max-w-lg text-base leading-relaxed text-ink-soft md:text-lg">
+            Perles assemblées une à une, photos sublimées pour durer, ours en
+            fleurs qui ne fanent jamais. Vous choisissez les couleurs, le texte
+            et le détail qui change tout.
+          </p>
+
+          <div className="mt-9 flex flex-wrap gap-3">
+            <ButtonLink href="/boutique" size="lg">
+              Découvrir les créations
+            </ButtonLink>
+            <ButtonLink href="/sur-mesure" variant="secondary" size="lg">
+              Projet sur mesure
+            </ButtonLink>
+          </div>
+
+          <dl className="mt-12 flex flex-wrap gap-x-10 gap-y-4">
+            <Stat value="100 %" label="Fait main" />
+            <Stat value="3-7 j" label="Fabrication" />
+            <Stat value="Suivi" label="Livraison France" />
+          </dl>
+        </div>
+
+        <div className="relative">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-card shadow-lift">
+            <Media
+              image={{
+                url: "/placeholders/perles-1.svg",
+                alt: "Créations personnalisées de l'atelier",
+                width: 1000,
+                height: 1000,
+              }}
+              sizes="(min-width: 1024px) 45vw, 100vw"
+              priority
+            />
+          </div>
+
+          {/* Vignette en débord, pour casser la rigidité de la grille. */}
+          <div className="absolute -bottom-8 -left-6 hidden aspect-square w-40 overflow-hidden rounded-card border-4 border-cream shadow-lift sm:block lg:-left-10 lg:w-48">
+            <Media
+              image={{
+                url: "/placeholders/fleurs-1.svg",
+                alt: "Ours en fleurs artificielles",
+                width: 1000,
+                height: 1000,
+              }}
+              sizes="200px"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Stat({ value, label }: { value: string; label: string }) {
+  return (
+    <div>
+      <dt className="sr-only">{label}</dt>
+      <dd>
+        <span className="block font-display text-2xl text-ink">{value}</span>
+        <span className="mt-0.5 block text-xs uppercase tracking-wider text-ink-soft">
+          {label}
+        </span>
+      </dd>
     </div>
+  );
+}
+
+function Reassurance() {
+  const items = [
+    {
+      title: "Personnalisation guidée",
+      text: "Prénom, couleurs, photo : vous composez votre pièce directement sur le site, avec un récapitulatif de vos choix avant de commander.",
+    },
+    {
+      title: "Fabrication artisanale",
+      text: "Rien n'est produit à l'avance. Chaque commande est montée à la main dans l'atelier, une fois vos choix connus.",
+    },
+    {
+      title: "Un doute ? On en parle",
+      text: "Pour un projet particulier ou une grande quantité, écrivez-nous : la réponse arrive sous 48 heures ouvrées.",
+    },
+  ];
+
+  return (
+    <section className="bg-shell py-20 md:py-24">
+      <div className="container-page grid gap-10 md:grid-cols-3">
+        {items.map((item) => (
+          <div key={item.title}>
+            <h2 className="font-display text-xl text-ink">{item.title}</h2>
+            <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+              {item.text}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function CustomCallout() {
+  return (
+    <section className="container-page py-20 md:py-28">
+      <div className="relative overflow-hidden rounded-card bg-ink px-8 py-16 text-center md:px-16 md:py-20">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-clay/30 blur-3xl"
+        />
+        <div className="relative mx-auto max-w-2xl">
+          <h2 className="text-3xl text-cream md:text-4xl">
+            Une idée qui n&apos;est pas dans la boutique ?
+          </h2>
+          <p className="mt-5 text-base leading-relaxed text-cream/80">
+            Arceau de naissance, cadeau d&apos;équipe, décoration de mariage :
+            décrivez votre projet et recevez une proposition personnalisée, sans
+            engagement.
+          </p>
+          <div className="mt-9 flex justify-center">
+            <ButtonLink
+              href="/sur-mesure"
+              size="lg"
+              className="bg-cream text-ink hover:bg-blush"
+            >
+              Décrire mon projet
+            </ButtonLink>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
