@@ -38,6 +38,18 @@ export default function ContactPage() {
           </div>
 
           <div>
+            <h2 className="font-display text-xl text-ink">Par téléphone</h2>
+            <p className="mt-2 text-sm text-ink-soft">
+              <a
+                href={`tel:+33${site.phone.replace(/\D/g, "").slice(1)}`}
+                className="text-clay underline underline-offset-4 hover:text-clay-dark"
+              >
+                {site.phone}
+              </a>
+            </p>
+          </div>
+
+          <div>
             <h2 className="font-display text-xl text-ink">Délai de réponse</h2>
             <p className="mt-2 text-sm leading-relaxed text-ink-soft">
               Sous 48 heures ouvrées. L&apos;atelier étant une activité
@@ -51,12 +63,12 @@ export default function ContactPage() {
             <p className="mt-2 text-sm leading-relaxed text-ink-soft">
               Les créations en cours et les nouveautés sont publiées sur{" "}
               <a
-                href={site.instagram}
+                href={site.facebook}
                 target="_blank"
                 rel="noreferrer noopener"
                 className="text-clay underline underline-offset-4 hover:text-clay-dark"
               >
-                Instagram
+                Facebook et TikTok
               </a>
               .
             </p>

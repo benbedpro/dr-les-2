@@ -15,7 +15,7 @@ export function Footer() {
               dans l&apos;atelier.
             </p>
             <div className="mt-5 flex gap-3">
-              <SocialLink href={site.instagram} label="Instagram">
+              <SocialLink href={site.tiktok} label="TikTok">
                 <svg
                   width="18"
                   height="18"
@@ -23,11 +23,12 @@ export function Footer() {
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                   aria-hidden="true"
                 >
-                  <rect x="2" y="2" width="20" height="20" rx="5" />
-                  <circle cx="12" cy="12" r="4" />
-                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+                  <path d="M15 3v11.5a3.5 3.5 0 1 1-3-3.46" />
+                  <path d="M15 3a5 5 0 0 0 5 5" />
                 </svg>
               </SocialLink>
               <SocialLink href={site.facebook} label="Facebook">

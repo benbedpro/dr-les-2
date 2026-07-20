@@ -1,16 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  /* Palette — chaleureuse, artisanale, faite main */
-  --color-cream: #fbf7f2;
-  --color-shell: #f4ece3;
-  --color-sand: #e7dbcc;
-  --color-ink: #2b2724;
-  --color-ink-soft: #6b615a;
-  --color-clay: #c0705a;
-  --color-clay-dark: #a25742;
-  --color-blush: #e8b4a8;
-  --color-sage: #8a9a7b;
+  /* Palette — reprise du logo de la marque : rose sur fond clair.
+     Deux roses volontairement distincts : le vif pour les aplats et les
+     boutons, le sombre pour le texte — le rose vif sur fond clair passe
+     sous le seuil de contraste lisible. */
+  --color-cream: #fffafc;
+  --color-shell: #fdeef4;
+  --color-sand: #f6d5e2;
+  --color-ink: #2e1f27;
+  --color-ink-soft: #6e5a63;
+  --color-clay: #d9227a;
+  --color-clay-dark: #a81659;
+  --color-blush: #f9c8dc;
+  --color-sage: #8fa98b;
   --color-gold: #c9a227;
 
   --color-background: var(--color-cream);

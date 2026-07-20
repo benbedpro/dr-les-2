@@ -4,15 +4,17 @@
  * choses à remplacer quand la cliente fournit ses informations définitives.
  */
 export const site = {
-  name: "Drôles D'Accessoires",
-  tagline: "Créations personnalisées, faites main",
+  name: "Drôles d'accessoires",
+  tagline: "Créations faites main, personnalisées",
   description:
-    "Créations personnalisées faites main : bijoux et accessoires en perles, porte-clés et marque-pages en sublimation, ours en fleurs et décorations sur mesure.",
+    "Créations personnalisées faites main : stylos et porte-clés en perles, attaches-tétines, accessoires, ours en roses éternelles et décorations sur mesure.",
   // TODO(cliente) : remplacer par le domaine définitif avant la mise en ligne.
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://droles-daccessoires.fr",
-  email: "contact@droles-daccessoires.fr",
-  instagram: "https://www.instagram.com/",
+  // Coordonnées relevées sur les visuels fournis par la créatrice.
+  email: "drolesdaccessoires@gmail.com",
+  phone: "06 83 71 49 30",
   facebook: "https://www.facebook.com/",
+  tiktok: "https://www.tiktok.com/",
 } as const;
 
 export const navigation = [
