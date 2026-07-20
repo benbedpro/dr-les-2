@@ -47,7 +47,10 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
       className={`${fraunces.variable} ${dmSans.variable} h-full`}
     >
-      <body className="flex min-h-full flex-col bg-background text-foreground">
+      {/* Pas de classe `bg-*` ici : le fond est défini dans globals.css, où
+          les dégradés sont regroupés. Une classe utilitaire écraserait la
+          couleur de fond et masquerait le décor. */}
+      <body className="flex min-h-full flex-col text-foreground">
         <CartProvider>
           <a
             href="#contenu"

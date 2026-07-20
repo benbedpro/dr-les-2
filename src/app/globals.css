@@ -53,10 +53,29 @@
   }
 
   body {
-    /* Fond uni rosé, sans motif ni dégradé : une teinte unique sur toute la
-       hauteur, assez claire pour ne jamais concurrencer les photos produits
-       ni gêner la lecture. */
+    /* Fond rosé animé de trois voiles en dégradé : deux dans les angles
+       hauts, un en bas de page. Aucun motif — uniquement des variations de
+       teinte. `fixed` maintient le décor en place pendant le défilement,
+       sinon il se répéterait le long des pages longues. */
     background-color: var(--color-rose-fond);
+    background-image:
+      radial-gradient(
+        70rem 46rem at 8% -8%,
+        rgb(243 168 205 / 0.6) 0%,
+        transparent 62%
+      ),
+      radial-gradient(
+        56rem 40rem at 96% 2%,
+        rgb(232 183 216 / 0.5) 0%,
+        transparent 60%
+      ),
+      radial-gradient(
+        66rem 46rem at 50% 110%,
+        rgb(246 197 222 / 0.55) 0%,
+        transparent 64%
+      );
+    background-attachment: fixed;
+    background-repeat: no-repeat;
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
