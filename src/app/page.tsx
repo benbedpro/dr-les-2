@@ -108,15 +108,16 @@ export default async function HomePage() {
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden bg-shell">
-      {/* Halos décoratifs, purement visuels. */}
+    <section className="relative overflow-hidden">
+      {/* Halos décoratifs, purement visuels. Ils complètent le fond de marque
+          sans le masquer, d'où l'absence de couleur de fond sur la section. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-blush/40 blur-3xl"
+        className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-blush/45 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-40 -left-24 h-96 w-96 rounded-full bg-sage/25 blur-3xl"
+        className="pointer-events-none absolute -bottom-40 -left-24 h-96 w-96 rounded-full bg-sand/50 blur-3xl"
       />
 
       <div className="container-page relative grid items-center gap-12 py-20 md:py-28 lg:grid-cols-2 lg:gap-16">

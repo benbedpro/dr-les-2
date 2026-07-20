@@ -35,9 +35,11 @@ export function Header() {
       <header
         className={cn(
           "sticky top-0 z-40 border-b transition-colors duration-300",
+          // Transparent en haut de page pour laisser voir le fond de marque,
+          // opaque et flouté dès qu'on défile pour rester lisible.
           scrolled
-            ? "border-sand bg-cream/90 backdrop-blur-md"
-            : "border-transparent bg-cream",
+            ? "border-sand bg-cream/85 backdrop-blur-md"
+            : "border-transparent bg-transparent",
         )}
       >
         <div className="container-page flex h-18 items-center justify-between gap-6 py-4">

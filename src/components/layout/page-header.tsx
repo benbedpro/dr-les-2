@@ -11,7 +11,8 @@ export function PageHeader({
   children?: React.ReactNode;
 }) {
   return (
-    <section className="border-b border-sand bg-shell">
+    // Fond semi-transparent : le voile rosé de la page reste perceptible.
+    <section className="border-b border-sand bg-shell/60">
       <div className="container-page py-16 md:py-20">
         <div className="max-w-2xl">
           {eyebrow && (
