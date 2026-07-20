@@ -7,6 +7,10 @@
      sous le seuil de contraste lisible. */
   --color-cream: #fffafc;
   --color-shell: #fdeef4;
+  /* Fond général du site : le rose de la marque, très désaturé. Assez
+     présent pour teinter la page, assez clair pour que les cartes produits
+     en crème s'en détachent nettement. */
+  --color-rose-fond: #fceef4;
   --color-sand: #f6d5e2;
   --color-ink: #2e1f27;
   --color-ink-soft: #6e5a63;
@@ -41,40 +45,15 @@
     scroll-behavior: smooth;
   }
 
-  /* Fond posé aussi sur <html> : sans cela, le fond du <body> se propage au
-     canevas du navigateur et tout élément placé en z-index négatif passe
-     derrière lui, donc invisible. */
   html {
-    background-color: var(--color-cream);
+    background-color: var(--color-rose-fond);
   }
 
   body {
-    /* Identité visuelle de la marque, en calques de fond superposés :
-       semis de cœurs par-dessus, puis voiles roses dans les angles hauts,
-       puis une teinte rosée générale. Tout est `fixed` pour que le décor ne
-       défile pas avec le contenu. */
-    background-color: var(--color-cream);
-    background-image:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='130' viewBox='0 0 130 130'%3E%3Cg fill='%23e07aa8' fill-opacity='0.13'%3E%3Cpath d='M26 34c-4-5-12-4-12 3 0 6 7 11 12 15 5-4 12-9 12-15 0-7-8-8-12-3z'/%3E%3Cpath d='M96 88c-3-4-9-3-9 2 0 4 5 8 9 11 4-3 9-7 9-11 0-5-6-6-9-2z'/%3E%3Cpath d='M74 22c-2-2.5-6-2-6 1.5 0 3 3.5 5.5 6 7.5 2.5-2 6-4.5 6-7.5 0-3.5-4-4-6-1.5z'/%3E%3Cpath d='M34 100c-2-2.5-6-2-6 1.5 0 3 3.5 5.5 6 7.5 2.5-2 6-4.5 6-7.5 0-3.5-4-4-6-1.5z'/%3E%3C/g%3E%3C/svg%3E"),
-      radial-gradient(
-        70rem 46rem at 10% -6%,
-        rgb(244 175 209 / 0.85) 0%,
-        transparent 60%
-      ),
-      radial-gradient(
-        58rem 40rem at 95% 4%,
-        rgb(238 190 220 / 0.7) 0%,
-        transparent 58%
-      ),
-      radial-gradient(
-        64rem 44rem at 50% 108%,
-        rgb(247 205 226 / 0.65) 0%,
-        transparent 62%
-      ),
-      linear-gradient(180deg, rgb(253 238 244 / 0.9) 0%, rgb(255 250 252 / 0.9) 55%);
-    background-attachment: fixed;
-    background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat;
-    background-size: 130px 130px, auto, auto, auto, auto;
+    /* Fond uni rosé, sans motif ni dégradé : une teinte unique sur toute la
+       hauteur, assez claire pour ne jamais concurrencer les photos produits
+       ni gêner la lecture. */
+    background-color: var(--color-rose-fond);
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;

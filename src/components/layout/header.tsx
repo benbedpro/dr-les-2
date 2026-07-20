@@ -35,10 +35,10 @@ export function Header() {
       <header
         className={cn(
           "sticky top-0 z-40 border-b transition-colors duration-300",
-          // Transparent en haut de page pour laisser voir le fond de marque,
-          // opaque et flouté dès qu'on défile pour rester lisible.
+          // Transparent en haut de page, puis teinté et flouté au défilement
+          // pour rester lisible par-dessus le contenu qui passe dessous.
           scrolled
-            ? "border-sand bg-cream/85 backdrop-blur-md"
+            ? "border-sand bg-rose-fond/90 backdrop-blur-md"
             : "border-transparent bg-transparent",
         )}
       >
