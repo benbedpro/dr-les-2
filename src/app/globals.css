@@ -5,13 +5,14 @@
      Deux roses volontairement distincts : le vif pour les aplats et les
      boutons, le sombre pour le texte — le rose vif sur fond clair passe
      sous le seuil de contraste lisible. */
-  --color-cream: #fffafc;
-  --color-shell: #fdeef4;
-  /* Fond général du site : le rose de la marque, très désaturé. Assez
-     présent pour teinter la page, assez clair pour que les cartes produits
-     en crème s'en détachent nettement. */
-  --color-rose-fond: #fceef4;
-  --color-sand: #f6d5e2;
+  /* Principe repris des affiches de la marque : une page franchement rose,
+     des contenus en blanc qui s'en détachent. C'est le contraste entre les
+     deux qui rend le fond visible — un rose trop pâle sous des cartes crème
+     ne se perçoit pas à l'écran. */
+  --color-rose-fond: #f7d5e6;
+  --color-cream: #ffffff;
+  --color-shell: #fbe8f1;
+  --color-sand: #ecbcd5;
   --color-ink: #2e1f27;
   --color-ink-soft: #6e5a63;
   --color-clay: #d9227a;

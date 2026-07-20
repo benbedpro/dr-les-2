@@ -204,10 +204,13 @@ function Reassurance() {
   ];
 
   return (
-    <section className="border-y border-sand py-20 md:py-24">
-      <div className="container-page grid gap-10 md:grid-cols-3">
+    <section className="py-20 md:py-24">
+      <div className="container-page grid gap-6 md:grid-cols-3">
         {items.map((item) => (
-          <div key={item.title}>
+          <div
+            key={item.title}
+            className="rounded-card bg-cream p-7 shadow-soft"
+          >
             <h2 className="font-display text-xl text-ink">{item.title}</h2>
             <p className="mt-3 text-sm leading-relaxed text-ink-soft">
               {item.text}
