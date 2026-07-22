@@ -19,6 +19,14 @@ const DEV_EMAIL = "Benbedpro@gmail.com";
 
 const CATEGORIES = ["Perles", "Sublimation", "Ours en roses", "Autre"] as const;
 
+type Photo = {
+  id: number;
+  nom: string;
+  statut: "envoi" | "ok" | "erreur";
+  url?: string;
+  erreur?: string;
+};
+
 type Produit = {
   id: number;
   nom: string;
@@ -27,6 +35,7 @@ type Produit = {
   description: string;
   variantes: string;
   stock: string;
+  photos: Photo[];
 };
 
 let compteur = 0;
@@ -40,7 +49,28 @@ function produitVide(): Produit {
     description: "",
     variantes: "",
     stock: "",
+    photos: [],
   };
+}
+
+let compteurPhoto = 0;
+
+/** Envoie un fichier vers /api/upload et renvoie l'URL publique ou une erreur. */
+async function envoyerPhoto(
+  file: File,
+): Promise<{ url?: string; erreur?: string }> {
+  const data = new FormData();
+  data.append("file", file);
+  try {
+    const res = await fetch("/api/upload", { method: "POST", body: data });
+    const json = (await res.json()) as { url?: string; error?: string };
+    if (!res.ok || !json.url) {
+      return { erreur: json.error ?? "L'envoi a échoué." };
+    }
+    return { url: json.url };
+  } catch {
+    return { erreur: "Connexion interrompue, réessaie." };
+  }
 }
 
 type Avis = { prenom: string; message: string };
@@ -86,6 +116,65 @@ export function BriefForm() {
     );
   }
 
+  function majPhoto(produitId: number, photoId: number, patch: Partial<Photo>) {
+    setProduits((liste) =>
+      liste.map((p) =>
+        p.id === produitId
+          ? {
+              ...p,
+              photos: p.photos.map((ph) =>
+                ph.id === photoId ? { ...ph, ...patch } : ph,
+              ),
+            }
+          : p,
+      ),
+    );
+  }
+
+  async function ajouterPhotos(produitId: number, fichiers: FileList | null) {
+    if (!fichiers || fichiers.length === 0) return;
+
+    for (const file of Array.from(fichiers)) {
+      compteurPhoto += 1;
+      const photoId = compteurPhoto;
+      // Affiche tout de suite la ligne « envoi… », puis lance le transfert.
+      setProduits((liste) =>
+        liste.map((p) =>
+          p.id === produitId
+            ? {
+                ...p,
+                photos: [
+                  ...p.photos,
+                  { id: photoId, nom: file.name, statut: "envoi" },
+                ],
+              }
+            : p,
+        ),
+      );
+
+      const { url, erreur } = await envoyerPhoto(file);
+      majPhoto(produitId, photoId, {
+        statut: url ? "ok" : "erreur",
+        url,
+        erreur,
+      });
+    }
+  }
+
+  function retirerPhoto(produitId: number, photoId: number) {
+    setProduits((liste) =>
+      liste.map((p) =>
+        p.id === produitId
+          ? { ...p, photos: p.photos.filter((ph) => ph.id !== photoId) }
+          : p,
+      ),
+    );
+  }
+
+  const envoiEnCours = produits.some((p) =>
+    p.photos.some((ph) => ph.statut === "envoi"),
+  );
+
   function majAvis(index: number, champ: keyof Avis, valeur: string) {
     setAvis((liste) =>
       liste.map((a, i) => (i === index ? { ...a, [champ]: valeur } : a)),
@@ -107,6 +196,8 @@ export function BriefForm() {
       if (p.description.trim()) lignes.push(`  Description : ${p.description}`);
       if (p.variantes.trim()) lignes.push(`  Variantes : ${p.variantes}`);
       if (p.stock.trim()) lignes.push(`  Stock : ${p.stock}`);
+      const urls = p.photos.filter((ph) => ph.url).map((ph) => ph.url);
+      urls.forEach((u, k) => lignes.push(`  Photo ${k + 1} : ${u}`));
     });
 
     lignes.push("");
@@ -302,6 +393,77 @@ export function BriefForm() {
                 placeholder="Un chiffre, ou « sur commande »"
               />
             </div>
+
+            {/* Photos de la création */}
+            <div className="space-y-3">
+              <label className="block text-sm font-medium text-ink">
+                Photos de la création
+              </label>
+
+              {p.photos.length > 0 && (
+                <ul className="space-y-2">
+                  {p.photos.map((ph) => (
+                    <li
+                      key={ph.id}
+                      className="flex items-center gap-3 rounded-xl border border-sand bg-cream px-3 py-2 text-xs"
+                    >
+                      {ph.statut === "ok" && ph.url ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={ph.url}
+                          alt=""
+                          className="h-10 w-10 shrink-0 rounded-lg object-cover"
+                        />
+                      ) : (
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-sand text-ink-soft">
+                          {ph.statut === "envoi" ? "…" : "!"}
+                        </span>
+                      )}
+                      <span className="min-w-0 flex-1 truncate text-ink">
+                        {ph.nom}
+                      </span>
+                      <span
+                        className={cn(
+                          "shrink-0",
+                          ph.statut === "ok" && "text-sage",
+                          ph.statut === "envoi" && "text-ink-soft",
+                          ph.statut === "erreur" && "text-clay-dark",
+                        )}
+                      >
+                        {ph.statut === "ok" && "Envoyée ✔"}
+                        {ph.statut === "envoi" && "Envoi…"}
+                        {ph.statut === "erreur" && (ph.erreur ?? "Échec")}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => retirerPhoto(p.id, ph.id)}
+                        className="shrink-0 text-ink-soft underline underline-offset-2 hover:text-clay-dark"
+                      >
+                        ✕
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              <label className="inline-flex cursor-pointer items-center rounded-pill border border-clay px-5 py-2.5 text-sm font-medium text-clay transition-all hover:bg-clay hover:text-cream">
+                + Ajouter des photos
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
+                  multiple
+                  className="sr-only"
+                  onChange={(e) => {
+                    void ajouterPhotos(p.id, e.target.files);
+                    e.target.value = "";
+                  }}
+                />
+              </label>
+              <p className="text-xs leading-relaxed text-ink-soft">
+                JPG ou PNG, 10 Mo max par photo. Idéalement sur fond neutre et en
+                lumière du jour douce (pas de plein soleil).
+              </p>
+            </div>
           </div>
         ))}
 
@@ -314,10 +476,9 @@ export function BriefForm() {
         </button>
 
         <p className="rounded-xl bg-blush/40 px-4 py-3 text-xs leading-relaxed text-ink">
-          📸 Les photos ne passent pas par ce formulaire : envoie-les-moi
-          séparément (mail ou WhatsApp) en écrivant le nom de la création.
-          Idéalement sur fond neutre et en lumière du jour douce (pas de plein
-          soleil).
+          📸 Ajoute les photos directement dans chaque création ci-dessus : elles
+          sont envoyées en sécurité et je les récupère avec le reste. Pas besoin
+          de me les transmettre autrement.
         </p>
       </section>
 
@@ -438,9 +599,10 @@ export function BriefForm() {
       <div className="border-t border-sand pt-8">
         <button
           type="submit"
-          className="rounded-pill bg-clay px-8 py-4 text-sm font-medium text-cream shadow-soft transition-all hover:bg-clay-dark hover:shadow-lift"
+          disabled={envoiEnCours}
+          className="rounded-pill bg-clay px-8 py-4 text-sm font-medium text-cream shadow-soft transition-all hover:bg-clay-dark hover:shadow-lift disabled:opacity-60"
         >
-          Préparer mon récapitulatif
+          {envoiEnCours ? "Envoi des photos en cours…" : "Préparer mon récapitulatif"}
         </button>
         <p className="mt-3 text-xs leading-relaxed text-ink-soft">
           Rien n&apos;est envoyé automatiquement : l&apos;étape suivante te montre
