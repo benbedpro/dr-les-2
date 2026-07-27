@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import {
+  useEffect,
+  useId,
+  useMemo,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import type {
   AvisBrief as Avis,
   Brouillon,
@@ -899,20 +905,34 @@ function Champ({
   inputMode?: "text" | "decimal" | "tel" | "email";
   hint?: string;
 }) {
+  // Sans `htmlFor`/`id`, le libellé n'est rattaché à aucun champ : un lecteur
+  // d'écran annonce « zone de saisie » sans dire laquelle, et cliquer sur le
+  // texte ne place pas le curseur.
+  const id = useId();
+  const idAide = `${id}-aide`;
+
   return (
     <div className="space-y-2">
-      <label className="block text-sm font-medium text-ink">{label}</label>
+      <label htmlFor={id} className="block text-sm font-medium text-ink">
+        {label}
+      </label>
       <input
+        id={id}
         type={type}
         inputMode={inputMode}
         value={value}
         placeholder={placeholder}
+        aria-describedby={hint ? idAide : undefined}
         onChange={(e) => onChange(e.target.value)}
         className={cn(
           "w-full rounded-xl border border-sand bg-cream px-4 py-3 text-sm text-ink placeholder:text-ink-soft/60 focus:border-clay",
         )}
       />
-      {hint && <p className="text-xs text-ink-soft">{hint}</p>}
+      {hint && (
+        <p id={idAide} className="text-xs text-ink-soft">
+          {hint}
+        </p>
+      )}
     </div>
   );
 }
@@ -930,10 +950,15 @@ function ChampZone({
   placeholder?: string;
   rows?: number;
 }) {
+  const id = useId();
+
   return (
     <div className="space-y-2">
-      <label className="block text-sm font-medium text-ink">{label}</label>
+      <label htmlFor={id} className="block text-sm font-medium text-ink">
+        {label}
+      </label>
       <textarea
+        id={id}
         rows={rows}
         value={value}
         placeholder={placeholder}
