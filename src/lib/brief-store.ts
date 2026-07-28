@@ -26,7 +26,9 @@ import type { Brouillon, ContenuBrief } from "./brief-types";
  * à contourner. Les versions précédentes sont supprimées juste après.
  */
 function prefixeBlob(): string | null {
-  const secret = process.env.BRIEF_BLOB_PATH;
+  // `trim` pour la même raison que dans `cleValide` : un retour chariot résiduel
+  // se retrouverait dans le chemin du fichier et le rendrait introuvable.
+  const secret = process.env.BRIEF_BLOB_PATH?.trim();
   if (!secret) return null;
   return `brief/${secret}/`;
 }
@@ -45,11 +47,17 @@ export function stockageConfigure(): boolean {
  * qui permet de deviner la clé caractère par caractère.
  */
 export function cleValide(fournie: string | null, attendue?: string): boolean {
-  if (!attendue || !fournie) return false;
-  if (fournie.length !== attendue.length) return false;
+  // Les valeurs sont systématiquement nettoyées : une variable d'environnement
+  // saisie depuis un terminal Windows arrive avec un `\r\n` final, et un copier-
+  // coller depuis le dashboard traîne souvent une espace. Sans ça, la clé est
+  // rejetée sans le moindre message, ce qui est très long à diagnostiquer.
+  const a = attendue?.trim();
+  const f = fournie?.trim();
+  if (!a || !f) return false;
+  if (f.length !== a.length) return false;
   let ecart = 0;
-  for (let i = 0; i < fournie.length; i += 1) {
-    ecart |= fournie.charCodeAt(i) ^ attendue.charCodeAt(i);
+  for (let i = 0; i < f.length; i += 1) {
+    ecart |= f.charCodeAt(i) ^ a.charCodeAt(i);
   }
   return ecart === 0;
 }
