@@ -59,6 +59,8 @@ export type ProductImage = {
   height: number;
 };
 
+export type CollectionHandle = "perles" | "sublimation" | "fleurs-deco";
+
 export type Product = {
   id: string;
   /** Identifiant URL, ex. "stylo-perles-prenom". */
@@ -73,6 +75,7 @@ export type Product = {
   /** Prix barré éventuel, en centimes. */
   compareAtPriceCents?: number;
   currency: "EUR";
+  collection: CollectionHandle;
   images: ProductImage[];
   available: boolean;
   /** Mis en avant sur la page d'accueil. */
@@ -83,6 +86,16 @@ export type Product = {
   variantId: string;
   /** Champs de personnalisation, pilotés depuis l'admin Shopify. */
   persoFields: PersoField[];
+};
+
+export type Collection = {
+  handle: CollectionHandle;
+  title: string;
+  /** Titre court pour la navigation. */
+  navLabel: string;
+  tagline: string;
+  description: string;
+  image: ProductImage;
 };
 
 /** Une ligne du panier : un produit + les choix de personnalisation. */

@@ -37,6 +37,9 @@ export const entreprise = {
 
 export const navigation = [
   { href: "/boutique", label: "Boutique" },
+  { href: "/boutique/perles", label: "Perles" },
+  { href: "/boutique/sublimation", label: "Sublimation" },
+  { href: "/boutique/fleurs-deco", label: "Ours & déco" },
   { href: "/sur-mesure", label: "Sur mesure" },
   { href: "/avis", label: "Avis" },
   { href: "/a-propos", label: "À propos" },
@@ -45,7 +48,9 @@ export const navigation = [
 export const footerLinks = {
   boutique: [
     { href: "/boutique", label: "Toutes les créations" },
-    { href: "/sur-mesure", label: "Demande sur mesure" },
+    { href: "/boutique/perles", label: "Créations en perles" },
+    { href: "/boutique/sublimation", label: "Sublimation" },
+    { href: "/boutique/fleurs-deco", label: "Ours en fleurs & déco" },
   ],
   maison: [
     { href: "/a-propos", label: "À propos" },

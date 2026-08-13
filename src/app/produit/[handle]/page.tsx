@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Customizer } from "@/components/product/customizer";
 import { ProductCard } from "@/components/product/product-card";
 import { ProductGallery } from "@/components/product/product-gallery";
-import { getProduct, getProducts } from "@/lib/products";
+import { getCollection, getProduct, getProducts } from "@/lib/products";
 import { site } from "@/lib/site";
 import { formatPrice } from "@/lib/utils";
 
@@ -46,9 +46,14 @@ export default async function ProductPage({
 
   if (!product) notFound();
 
-  const allProducts = await getProducts();
+  const [collection, allProducts] = await Promise.all([
+    getCollection(product.collection),
+    getProducts(),
+  ]);
 
-  const related = allProducts.filter((p) => p.id !== product.id).slice(0, 3);
+  const related = allProducts
+    .filter((p) => p.collection === product.collection && p.id !== product.id)
+    .slice(0, 3);
 
   const hasDiscount =
     product.compareAtPriceCents !== undefined &&
@@ -95,6 +100,19 @@ export default async function ProductPage({
                 Boutique
               </Link>
             </li>
+            {collection && (
+              <>
+                <li aria-hidden="true">/</li>
+                <li>
+                  <Link
+                    href={`/boutique/${collection.handle}`}
+                    className="hover:text-clay"
+                  >
+                    {collection.navLabel}
+                  </Link>
+                </li>
+              </>
+            )}
             <li aria-hidden="true">/</li>
             <li className="text-ink">{product.title}</li>
           </ol>
@@ -180,7 +198,7 @@ export default async function ProductPage({
           className="container-page border-t border-sand py-16"
         >
           <h2 id="associes" className="text-2xl md:text-3xl">
-            Autres créations
+            Dans le même univers
           </h2>
           <div className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((item) => (

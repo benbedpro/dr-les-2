@@ -53,18 +53,20 @@ export default async function AProposPage() {
           </ToFill>
 
           <h2 className="pt-4 font-display text-2xl text-ink">
-            Une perle après l&apos;autre
+            Trois techniques, une même exigence
           </h2>
           <p>
-            Tout se monte à la main, perle après perle : les lettres du prénom,
-            la perle 3D qui donne le thème, puis l&apos;assortiment qui vient
-            équilibrer l&apos;ensemble. C&apos;est ce dernier réglage, invisible
-            sur le papier, qui fait qu&apos;une pièce tombe juste ou non.
+            Les perles se montent une à une, à la main : les lettres du prénom,
+            la perle 3D qui donne le thème, puis l&apos;assortiment qui équilibre
+            l&apos;ensemble. La sublimation demande de la précision : le moindre
+            décalage se voit sur le rendu final. Les ours en fleurs, eux,
+            réclament de la patience — plusieurs centaines de roses posées et
+            collées une par une.
           </p>
           <p>
             Rien n&apos;est fabriqué à l&apos;avance. Chaque commande part en
-            production une fois vos choix connus, ce qui explique le délai de 15
-            jours à 3 semaines annoncé sur chaque fiche.
+            production une fois vos choix connus, ce qui explique les délais
+            annoncés sur chaque fiche produit.
           </p>
 
           <h2 className="pt-4 font-display text-2xl text-ink">

@@ -1,18 +1,38 @@
 import "server-only";
 
-import { products as catalogue } from "./catalogue";
+import { collections as catalogueCollections, products as catalogueProducts } from "./catalogue";
 import { isShopifyConfigured, shopifyFetch } from "./shopify/client";
-import { GET_PRODUCT_BY_HANDLE, GET_PRODUCTS } from "./shopify/queries";
-import type { PersoField, Product, ProductImage } from "./types";
+import {
+  GET_COLLECTION_PRODUCTS,
+  GET_PRODUCT_BY_HANDLE,
+  GET_PRODUCTS,
+} from "./shopify/queries";
+import type {
+  Collection,
+  CollectionHandle,
+  PersoField,
+  Product,
+  ProductImage,
+} from "./types";
 
 /**
  * Point d'accès unique aux produits.
  *
- * Tant que Shopify n'est pas configuré, tout passe par le catalogue local
- * rempli depuis le brief de la créatrice. Dès que les variables
- * d'environnement sont renseignées, les mêmes fonctions interrogent l'API
- * Storefront sans qu'aucun composant n'ait à changer.
+ * Tant que Shopify n'est pas configuré, tout passe par le catalogue local :
+ * le site reste entièrement navigable. Dès que les variables d'environnement
+ * sont renseignées, les mêmes fonctions interrogent l'API Storefront sans
+ * qu'aucun composant n'ait à changer.
  */
+
+const VALID_COLLECTIONS: CollectionHandle[] = [
+  "perles",
+  "sublimation",
+  "fleurs-deco",
+];
+
+export function isCollectionHandle(value: string): value is CollectionHandle {
+  return (VALID_COLLECTIONS as string[]).includes(value);
+}
 
 /* ------------------------------------------------------------------ */
 /* Traduction des réponses Shopify vers nos types                      */
@@ -28,6 +48,7 @@ type ShopifyProduct = {
   leadTime: { value: string } | null;
   priceRange: { minVariantPrice: { amount: string; currencyCode: string } };
   compareAtPriceRange: { minVariantPrice: { amount: string } } | null;
+  collections: { nodes: { handle: string }[] };
   images: {
     nodes: {
       url: string;
@@ -85,6 +106,12 @@ function mapImages(node: ShopifyProduct, title: string): ProductImage[] {
 }
 
 function mapProduct(node: ShopifyProduct): Product {
+  // Un produit appartient souvent à plusieurs collections, dont des collections
+  // techniques créées par Shopify ("frontpage"). On retient la première qui
+  // corresponde à l'un de nos trois univers.
+  const collectionHandle =
+    node.collections.nodes.map((c) => c.handle).find(isCollectionHandle) ??
+    "perles";
   const compareAt = node.compareAtPriceRange?.minVariantPrice.amount;
   const compareAtCents = compareAt ? toCents(compareAt) : undefined;
   const priceCents = toCents(node.priceRange.minVariantPrice.amount);
@@ -100,6 +127,7 @@ function mapProduct(node: ShopifyProduct): Product {
     compareAtPriceCents:
       compareAtCents && compareAtCents > priceCents ? compareAtCents : undefined,
     currency: "EUR",
+    collection: collectionHandle,
     images: mapImages(node, node.title),
     available: node.availableForSale,
     leadTime: node.leadTime?.value,
@@ -113,7 +141,7 @@ function mapProduct(node: ShopifyProduct): Product {
 /* ------------------------------------------------------------------ */
 
 export async function getProducts(): Promise<Product[]> {
-  if (!isShopifyConfigured) return catalogue;
+  if (!isShopifyConfigured) return catalogueProducts;
 
   const data = await shopifyFetch<{ products: { nodes: ShopifyProduct[] } }>({
     query: GET_PRODUCTS,
@@ -126,7 +154,7 @@ export async function getProducts(): Promise<Product[]> {
 
 export async function getProduct(handle: string): Promise<Product | null> {
   if (!isShopifyConfigured) {
-    return catalogue.find((product) => product.handle === handle) ?? null;
+    return catalogueProducts.find((product) => product.handle === handle) ?? null;
   }
 
   const data = await shopifyFetch<{ product: ShopifyProduct | null }>({
@@ -136,6 +164,36 @@ export async function getProduct(handle: string): Promise<Product | null> {
   });
 
   return data.product ? mapProduct(data.product) : null;
+}
+
+export async function getCollections(): Promise<Collection[]> {
+  // Les trois univers sont structurants pour le site : on garde leurs textes
+  // et visuels d'introduction en dur plutôt que de les rendre modifiables.
+  return catalogueCollections;
+}
+
+export async function getCollection(
+  handle: CollectionHandle,
+): Promise<Collection | null> {
+  return catalogueCollections.find((c) => c.handle === handle) ?? null;
+}
+
+export async function getCollectionProducts(
+  handle: CollectionHandle,
+): Promise<Product[]> {
+  if (!isShopifyConfigured) {
+    return catalogueProducts.filter((product) => product.collection === handle);
+  }
+
+  const data = await shopifyFetch<{
+    collection: { products: { nodes: ShopifyProduct[] } } | null;
+  }>({
+    query: GET_COLLECTION_PRODUCTS,
+    variables: { handle, first: 100 },
+    tags: ["produits", `collection-${handle}`],
+  });
+
+  return data.collection?.products.nodes.map(mapProduct) ?? [];
 }
 
 export async function getFeaturedProducts(limit = 4): Promise<Product[]> {

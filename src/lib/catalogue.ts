@@ -1,27 +1,80 @@
-import type { PersoField, Product, ProductImage } from "./types";
+import type { Collection, PersoField, Product, ProductImage } from "./types";
 
 /**
  * Catalogue de la boutique.
  *
- * Tout vient du brief rempli par la créatrice le 1er août 2026 : intitulés,
- * prix, descriptions, délai de fabrication et photographies. Les visuels sont
- * ceux qu'elle a envoyés depuis le formulaire `/brief`, servis depuis Vercel
- * Blob — ce sont des URL publiques et permanentes, jamais réécrites.
+ * Les créations en perles viennent du brief rempli par la créatrice le
+ * 1er août 2026 : intitulés, prix, descriptions, délai de fabrication et
+ * photographies. Leurs visuels sont ceux qu'elle a envoyés depuis le
+ * formulaire `/brief`, servis depuis Vercel Blob — des URL publiques et
+ * permanentes, jamais réécrites.
  *
  * Les « comment commander » de ses textes ne sont pas recopiés dans les
- * descriptions : ils sont devenus les champs de personnalisation ci-dessous,
- * pour que le choix se fasse dans le formulaire plutôt que par e-mail.
+ * descriptions : ils sont devenus les champs de personnalisation, pour que le
+ * choix se fasse dans le formulaire plutôt que par e-mail.
+ *
+ * Les univers « sublimation » et « ours & déco » n'étaient pas couverts par le
+ * brief : leurs quatre fiches restent celles de la maquette, avec des prix
+ * indicatifs. Elles sont regroupées en fin de fichier et doivent être
+ * confirmées par la créatrice avant toute mise en vente.
  */
 
 const BLOB =
   "https://b2pbetqzlwu1fxq5.public.blob.vercel-storage.com/personnalisation";
 
+/** Photo envoyée par la créatrice via le brief, hébergée sur Vercel Blob. */
 const photo = (
   file: string,
   alt: string,
   width: number,
   height: number,
 ): ProductImage => ({ url: `${BLOB}/${file}`, alt, width, height });
+
+/** Photo livrée avec le projet, dans `public/photos`. */
+const photoLocale = (
+  name: string,
+  alt: string,
+  width: number,
+  height: number,
+): ProductImage => ({ url: `/photos/${name}.jpg`, alt, width, height });
+
+/** Visuel neutre, en attendant une vraie photo. */
+const placeholder = (name: string, alt: string): ProductImage => ({
+  url: `/placeholders/${name}.svg`,
+  alt,
+  width: 1000,
+  height: 1000,
+});
+
+export const collections: Collection[] = [
+  {
+    handle: "perles",
+    title: "Créations en perles",
+    navLabel: "Perles",
+    tagline: "Perle par perle, à votre prénom",
+    description:
+      "Stylos, critériums, attaches-tétines, bracelets et accessoires assemblés à la main, perle par perle. Chaque pièce est composée sur mesure : prénom, couleurs, thème.",
+    image: photoLocale("stylo-renard", "Stylo en perles personnalisé", 1155, 2048),
+  },
+  {
+    handle: "sublimation",
+    title: "Sublimation",
+    navLabel: "Sublimation",
+    tagline: "Vos photos, imprimées pour durer",
+    description:
+      "Porte-clés et marque-pages personnalisés en sublimation. L'encre pénètre la matière : le rendu reste net et ne s'efface pas avec le temps.",
+    image: placeholder("sublimation-1", "Objets personnalisés en sublimation"),
+  },
+  {
+    handle: "fleurs-deco",
+    title: "Ours en fleurs & décorations",
+    navLabel: "Ours & déco",
+    tagline: "Des pièces qui ne fanent jamais",
+    description:
+      "Ours en roses artificielles et décorations personnalisées. Des créations qui marquent les grandes occasions et se conservent des années.",
+    image: photoLocale("ours-rouge", "Ours en fleurs artificielles", 941, 1671),
+  },
+];
 
 /**
  * Délai unique annoncé par la créatrice dans son brief. Il vaut pour toutes
@@ -73,6 +126,7 @@ export const products: Product[] = [
     ].join("\n"),
     priceCents: 450,
     currency: "EUR",
+    collection: "perles",
     images: [
       photo("photo-haVfIFMYsrYWs4ZCO1laiv6jsX4Guo.jpg", "Stylo en perles personnalisé", 1080, 1440),
       photo("photo-q6mL4rLDGpYKXaBXSfIKI62pzucdeQ.jpg", "Stylo en perles personnalisé, variante 1", 3072, 4096),
@@ -121,6 +175,7 @@ export const products: Product[] = [
     ].join("\n"),
     priceCents: 1000,
     currency: "EUR",
+    collection: "perles",
     images: [
       photo("photo-9APQFa3LVgKxH44hXlgcLRrBmFm6R4.jpg", "Attache-tétine en perles au prénom", 1080, 911),
       photo("photo-ldRVDBBmPrhk1QmwtySjQQtDYmy2CI.jpg", "Attache-tétine en perles au prénom, variante 1", 1080, 816),
@@ -183,6 +238,7 @@ export const products: Product[] = [
     ].join("\n"),
     priceCents: 400,
     currency: "EUR",
+    collection: "perles",
     images: [
       photo("photo-ay1aGZ4c4ZGTW8HAPDABXSCw1nqOaG.jpg", "Bijou de téléphone en perles", 1080, 1440),
       photo("photo-lCZ4GKaQq36HqN7aSb5dsxw4PhFOU2.jpg", "Bijou de téléphone en perles, variante 1", 4096, 3072),
@@ -243,6 +299,7 @@ export const products: Product[] = [
     ].join("\n"),
     priceCents: 100,
     currency: "EUR",
+    collection: "perles",
     images: [
       photo("photo-h5RseDikfnPceygS5Mc8g1etzGHthn.jpg", "Bracelet en perles personnalisé", 960, 1280),
       photo("photo-e0ETmQw5APuLaelg3aME6Z5Xr3DDzX.jpg", "Bracelet en perles personnalisé, variante 1", 3072, 4096),
@@ -295,6 +352,7 @@ export const products: Product[] = [
     ].join("\n"),
     priceCents: 400,
     currency: "EUR",
+    collection: "perles",
     images: [
       photo("photo-9LkRVH9HeuZTHKRnUF8qXivPYhDR9W.jpg", "Critérium en perles personnalisé", 960, 1280),
       photo("photo-yJ72nlqneptLOJg3YulPrW1zvduF2A.jpg", "Critérium en perles personnalisé, variante 1", 3072, 4096),
@@ -338,6 +396,7 @@ export const products: Product[] = [
     ].join("\n"),
     priceCents: 1500,
     currency: "EUR",
+    collection: "perles",
     images: [
       photo("photo-AKgL04sewij2hqna2yIC3lYtKV4rQO.jpg", "Accessoires de bar perlés", 3072, 4096),
       photo("photo-MUP6MnJgLhWMjGywjLuPvauw7R8c2R.jpg", "Accessoires de bar perlés, variante 1", 616, 1279),
@@ -378,6 +437,7 @@ export const products: Product[] = [
     ].join("\n"),
     priceCents: 1000,
     currency: "EUR",
+    collection: "perles",
     images: [
       photo("photo-XjocW05WF8QAHLjCccGHFpmHqli76n.jpg", "Pinceaux de maquillage perlés", 3072, 4096),
     ],
@@ -416,6 +476,7 @@ export const products: Product[] = [
     ].join("\n"),
     priceCents: 500,
     currency: "EUR",
+    collection: "perles",
     images: [
       photo("photo-EwRCCSaQGKKE1penA1cUzL1Jqxs4ir.jpg", "Cutter de précision", 960, 1280),
       photo("photo-lQBXC1ELSgLlO9Sc8pQRHjLN3b9JDr.jpg", "Cutter de précision, variante 1", 1836, 3256),
@@ -425,5 +486,163 @@ export const products: Product[] = [
     variantId: "local-cutter-precision",
     // Seul article non personnalisé du catalogue : il est revendu tel quel.
     persoFields: [messageLibre],
+  },
+
+  /* ------------------------------------------------------------------ */
+  /* Univers non couverts par le brief                                   */
+  /*                                                                     */
+  /* Les quatre fiches qui suivent datent de la maquette. Les visuels des */
+  /* ours sont de vraies photos de la créatrice ; en revanche leurs prix, */
+  /* leurs délais et leurs descriptions sont indicatifs et n'ont pas été  */
+  /* confirmés. À faire valider avant toute mise en vente.                */
+  /* ------------------------------------------------------------------ */
+
+  {
+    id: "p-ours-bleu",
+    handle: "ours-en-fleurs-bleu",
+    title: "Ours en fleurs bleu & blanc",
+    excerpt: "Roses artificielles, avec le médaillon de votre choix.",
+    description:
+      "Ours entièrement composé de roses artificielles en mousse, monté à la main. Un médaillon personnalisable orne le buste. Ne fane pas, ne demande aucun entretien.",
+    priceCents: 2800,
+    currency: "EUR",
+    collection: "fleurs-deco",
+    images: [
+      photoLocale("ours-bleu", "Ours en fleurs bleu et blanc", 942, 1670),
+      photoLocale("ours-rouge", "Ours en fleurs rouge", 941, 1671),
+    ],
+    available: true,
+    featured: true,
+    leadTime: "5 à 7 jours",
+    variantId: "local-ours-bleu",
+    persoFields: [
+      {
+        type: "color",
+        key: "couleur",
+        label: "Couleur des roses",
+        required: true,
+        options: [
+          { name: "Bleu & blanc", hex: "#3E7BC8" },
+          { name: "Rouge passion", hex: "#C62A32" },
+          { name: "Rose poudré", hex: "#F3B6CE" },
+          { name: "Blanc", hex: "#F5F1EC" },
+          { name: "Lilas", hex: "#C3A5D4" },
+        ],
+      },
+      {
+        type: "text",
+        key: "medaillon",
+        label: "Texte du médaillon",
+        help: "Facultatif — 15 caractères maximum.",
+        maxLength: 15,
+        placeholder: "Ex. : Joyeux anniversaire",
+      },
+      messageLibre,
+    ],
+  },
+  {
+    id: "p-ours-rouge",
+    handle: "ours-en-fleurs-rouge",
+    title: "Ours en fleurs rouge",
+    excerpt: "Le classique, en roses rouges éternelles.",
+    description:
+      "Ours en roses artificielles rouges, monté rose par rose. Livré prêt à offrir. Hauteur d'environ 25 cm. Se conserve des années sans entretien.",
+    priceCents: 2600,
+    compareAtPriceCents: 3000,
+    currency: "EUR",
+    collection: "fleurs-deco",
+    images: [
+      photoLocale("ours-rouge", "Ours en roses rouges", 941, 1671),
+      photoLocale("ours-bleu", "Ours en fleurs, autre coloris", 942, 1670),
+    ],
+    available: true,
+    leadTime: "5 à 7 jours",
+    variantId: "local-ours-rouge",
+    persoFields: [
+      {
+        type: "text",
+        key: "medaillon",
+        label: "Texte du médaillon",
+        help: "Facultatif — 15 caractères maximum.",
+        maxLength: 15,
+        placeholder: "Ex. : Je t'aime",
+      },
+      messageLibre,
+    ],
+  },
+  {
+    id: "p-porte-cles-sublimation",
+    handle: "porte-cles-photo-sublimation",
+    title: "Porte-clés photo",
+    excerpt: "Votre photo imprimée en sublimation, nette et durable.",
+    description:
+      "Porte-clés en aluminium blanc brillant, votre photo imprimée par sublimation. L'encre pénètre le support : l'image ne s'écaille pas et ne passe pas au soleil.",
+    priceCents: 1000,
+    currency: "EUR",
+    collection: "sublimation",
+    images: [placeholder("sublimation-1", "Porte-clés photo en sublimation")],
+    available: true,
+    leadTime: "2 à 4 jours",
+    variantId: "local-porte-cles-sublimation",
+    persoFields: [
+      {
+        type: "file",
+        key: "photo",
+        label: "Votre photo",
+        help: "JPG ou PNG, 10 Mo maximum. Privilégiez une photo nette et bien éclairée.",
+        required: true,
+      },
+      {
+        type: "select",
+        key: "forme",
+        label: "Forme",
+        required: true,
+        options: ["Rond", "Carré", "Cœur"],
+      },
+      messageLibre,
+    ],
+  },
+  {
+    id: "p-marque-page",
+    handle: "marque-page-sublimation",
+    title: "Marque-page personnalisé",
+    excerpt: "Pour les lecteurs, un marque-page à votre image.",
+    description:
+      "Marque-page en aluminium sublimé, finition brillante, avec pompon assorti. Votre photo, votre citation préférée, ou les deux.",
+    priceCents: 700,
+    currency: "EUR",
+    collection: "sublimation",
+    images: [placeholder("sublimation-2", "Marque-page personnalisé")],
+    available: true,
+    leadTime: "2 à 4 jours",
+    variantId: "local-marque-page",
+    persoFields: [
+      {
+        type: "file",
+        key: "photo",
+        label: "Votre photo ou visuel",
+        help: "Facultatif si vous choisissez un texte seul.",
+      },
+      {
+        type: "text",
+        key: "citation",
+        label: "Texte à imprimer",
+        help: "40 caractères maximum.",
+        maxLength: 40,
+        placeholder: "Ex. : Encore un chapitre…",
+      },
+      {
+        type: "color",
+        key: "pompon",
+        label: "Couleur du pompon",
+        required: true,
+        options: [
+          { name: "Rose poudré", hex: "#F3B6CE" },
+          { name: "Lilas", hex: "#C3A5D4" },
+          { name: "Crème", hex: "#F2EDE6" },
+          { name: "Doré", hex: "#D6B36A" },
+        ],
+      },
+    ],
   },
 ];

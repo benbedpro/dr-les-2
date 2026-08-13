@@ -25,6 +25,13 @@ export const PRODUCT_FRAGMENT = /* GraphQL */ `
         amount
       }
     }
+    # Shopify ajoute d'office certains produits à des collections techniques
+    # comme "frontpage" : on en récupère plusieurs pour retrouver la nôtre.
+    collections(first: 10) {
+      nodes {
+        handle
+      }
+    }
     images(first: 20) {
       nodes {
         url
@@ -58,6 +65,28 @@ export const GET_PRODUCT_BY_HANDLE = /* GraphQL */ `
   query GetProduct($handle: String!) {
     product(handle: $handle) {
       ...ProductFields
+    }
+  }
+`;
+
+export const GET_COLLECTION_PRODUCTS = /* GraphQL */ `
+  ${PRODUCT_FRAGMENT}
+  query GetCollectionProducts($handle: String!, $first: Int!) {
+    collection(handle: $handle) {
+      handle
+      title
+      description
+      image {
+        url
+        altText
+        width
+        height
+      }
+      products(first: $first) {
+        nodes {
+          ...ProductFields
+        }
+      }
     }
   }
 `;

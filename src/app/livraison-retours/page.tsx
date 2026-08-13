@@ -28,10 +28,17 @@ export default function LivraisonRetoursPage() {
             le délai d&apos;acheminement.
           </p>
           <p>
-            Le délai de fabrication est de{" "}
-            <strong>{entreprise.delaiFabrication}</strong> pour toutes les
-            créations. Il démarre à la validation de votre personnalisation.
+            Le délai de fabrication démarre à la validation de votre
+            personnalisation et dépend de la technique :
           </p>
+          <ul>
+            <li>
+              Créations en perles : <strong>{entreprise.delaiFabrication}</strong>.
+            </li>
+            <li>Sublimation : 2 à 4 jours ouvrés.</li>
+            <li>Ours en fleurs : 5 à 7 jours ouvrés.</li>
+          </ul>
+          <p>Le délai exact est rappelé sur chaque fiche produit.</p>
           <p>
             Si votre commande est destinée à une date précise, indiquez-le dans
             le champ « Message » de la personnalisation : dans la mesure du

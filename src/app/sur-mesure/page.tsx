@@ -39,7 +39,7 @@ export default async function SurMesurePage() {
       <PageHeader
         eyebrow="Sur mesure"
         title="Votre projet, de zéro"
-        description="Une idée qui ne rentre dans aucune case ? C'est souvent là que les plus belles pièces naissent. Décrivez-la, on s'occupe du reste. Comptez 15 jours à 3 semaines de fabrication une fois le projet validé."
+        description="Une idée qui ne rentre dans aucune case ? C'est souvent là que les plus belles pièces naissent. Décrivez-la, on s'occupe du reste."
       />
 
       <section className="container-page py-16 md:py-20">
@@ -80,15 +80,16 @@ export default async function SurMesurePage() {
           <div className="rounded-card border border-sand bg-cream p-6 md:p-8">
             <ContactForm
               sujets={[
-                "Cadeau de naissance",
-                "Cadeau d'équipe",
-                "Souvenir d'événement",
+                "Arceau de naissance",
+                "Ours en fleurs",
+                "Décoration d'événement",
                 "Commande en quantité",
                 "Créations en perles",
+                "Sublimation",
                 "Autre projet",
               ]}
               messageLabel="Décrivez votre projet"
-              messagePlaceholder="Ex. : dix bracelets dans les tons rose et beige, avec un prénom sur chacun, pour le 15 septembre."
+              messagePlaceholder="Ex. : un arceau de naissance dans les tons rose et beige, avec le prénom Léa, pour le 15 septembre."
             />
           </div>
         </div>

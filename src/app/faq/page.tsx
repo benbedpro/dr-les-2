@@ -12,7 +12,7 @@ const faq = [
   {
     question: "Combien de temps faut-il pour recevoir ma commande ?",
     reponse:
-      "Comptez 15 jours à 3 semaines de fabrication, pour toutes les créations. Ce délai démarre à la validation de votre commande et s'ajoute au temps de livraison. Si votre commande est destinée à une date précise, signalez-le : dans la mesure du possible, elle sera priorisée.",
+      "Cela dépend de la technique : comptez 15 jours à 3 semaines pour les créations en perles, 5 à 7 jours pour un ours en fleurs et 2 à 4 jours pour la sublimation. Ce délai démarre à la validation de votre commande et s'ajoute au temps de livraison. Si votre commande est destinée à une date précise, signalez-le : dans la mesure du possible, elle sera priorisée.",
   },
   {
     question: "Puis-je modifier ma personnalisation après avoir commandé ?",
@@ -23,6 +23,11 @@ const faq = [
     question: "Les frais de port sont-ils offerts ?",
     reponse:
       "Oui, à partir de 35 € d'achat. En dessous, les frais d'expédition sont calculés et affichés avant la validation de votre panier. Pour les commandes locales, la remise en main propre est possible et toujours sans frais.",
+  },
+  {
+    question: "Quelle photo envoyer pour un objet en sublimation ?",
+    reponse:
+      "Une photo nette, bien éclairée et cadrée large. Évitez les captures d'écran et les images très compressées : ce qui est flou à l'écran le restera à l'impression. En cas de doute sur votre fichier, envoyez-le nous avant de commander, nous vous dirons ce que ça donnera.",
   },
   {
     question: "Comment se passe la livraison ?",
