@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/layout/page-header";
 import { Prose, ToFill } from "@/components/ui/prose";
-import { site } from "@/lib/site";
+import { entreprise, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Mentions légales",
@@ -16,26 +16,36 @@ export default function MentionsLegalesPage() {
 
       <section className="container-page py-16">
         <Prose>
-          <ToFill>
-            Cette page contient des informations obligatoires qui engagent la
-            responsabilité de la cliente. Chaque bloc signalé doit être renseigné
-            avec ses données réelles avant toute mise en ligne.
-          </ToFill>
-
           <h2>Éditeur du site</h2>
-          <ToFill>
-            Dénomination sociale ou nom et prénom de l&apos;exploitante, forme
-            juridique (micro-entreprise, EI, SASU…), adresse du siège, numéro de
-            téléphone, adresse e-mail, numéro SIRET, numéro de TVA
-            intracommunautaire le cas échéant.
-          </ToFill>
           <p>
-            Adresse de contact actuellement utilisée sur le site :{" "}
-            <a href={`mailto:${site.email}`}>{site.email}</a>
+            {entreprise.raisonSociale}, entreprise individuelle.
+            <br />
+            {entreprise.adresse}
+            <br />
+            {entreprise.codePostal} {entreprise.ville}, {entreprise.pays}
+            <br />
+            SIRET : {entreprise.siret}
+            <br />
+            Téléphone : <a href={`tel:+33${site.phone.slice(1).replace(/\s/g, "")}`}>{site.phone}</a>
+            <br />
+            E-mail : <a href={`mailto:${site.email}`}>{site.email}</a>
           </p>
+          <p>
+            TVA non applicable, article 293 B du Code général des impôts :
+            l&apos;activité relève de la franchise en base de TVA. Aucun numéro
+            de TVA intracommunautaire n&apos;est donc mentionné.
+          </p>
+          <ToFill>
+            Confirmer le nom et le prénom de l&apos;exploitante : une entreprise
+            individuelle doit faire figurer l&apos;identité de la personne
+            physique, et pas seulement le nom commercial.
+          </ToFill>
 
           <h2>Directeur de la publication</h2>
-          <ToFill>Nom et prénom de la personne responsable de la publication.</ToFill>
+          <ToFill>
+            Nom et prénom de la personne responsable de la publication — la même
+            personne que l&apos;exploitante, sauf indication contraire.
+          </ToFill>
 
           <h2>Hébergeur</h2>
           <p>
@@ -63,16 +73,18 @@ export default function MentionsLegalesPage() {
             commerciales.
           </p>
           <p>
+            Les données de commande sont conservées le temps nécessaire au suivi
+            de la vente et au respect des obligations comptables, soit dix ans
+            pour les pièces justificatives. Les demandes de contact sans suite
+            sont supprimées au bout de trois ans.
+          </p>
+          <p>
             Conformément au Règlement général sur la protection des données, vous
             disposez d&apos;un droit d&apos;accès, de rectification,
             d&apos;effacement et d&apos;opposition sur vos données. Pour
             l&apos;exercer, écrivez à{" "}
             <a href={`mailto:${site.email}`}>{site.email}</a>.
           </p>
-          <ToFill>
-            Préciser la durée de conservation des données de commande et, le cas
-            échéant, désigner un délégué à la protection des données.
-          </ToFill>
 
           <h2>Cookies</h2>
           <p>
@@ -87,8 +99,10 @@ export default function MentionsLegalesPage() {
 
           <h2>Médiation de la consommation</h2>
           <ToFill>
-            Tout professionnel vendant à des particuliers doit adhérer à un
-            dispositif de médiation et en indiquer ici les coordonnées.
+            Adhésion à un médiateur de la consommation à souscrire, puis
+            coordonnées à indiquer ici. C&apos;est une obligation pour tout
+            professionnel vendant à des particuliers, et elle n&apos;est pas
+            encore remplie.
           </ToFill>
         </Prose>
       </section>

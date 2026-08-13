@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/layout/page-header";
-import { ToFill } from "@/components/ui/prose";
 
 export const metadata: Metadata = {
   title: "Questions fréquentes",
@@ -13,7 +12,7 @@ const faq = [
   {
     question: "Combien de temps faut-il pour recevoir ma commande ?",
     reponse:
-      "Chaque fiche produit indique son délai de fabrication, généralement de 3 à 7 jours ouvrés. Ce délai démarre à la validation de votre commande et s'ajoute au temps de livraison. Pour les grandes pièces comme les arceaux de naissance, comptez plutôt 7 à 10 jours.",
+      "Comptez 15 jours à 3 semaines de fabrication, pour toutes les créations. Ce délai démarre à la validation de votre commande et s'ajoute au temps de livraison. Si votre commande est destinée à une date précise, signalez-le : dans la mesure du possible, elle sera priorisée.",
   },
   {
     question: "Puis-je modifier ma personnalisation après avoir commandé ?",
@@ -21,24 +20,34 @@ const faq = [
       "Oui, tant que la fabrication n'a pas commencé. Écrivez-nous le plus tôt possible en précisant votre numéro de commande. Une fois la création lancée, la modification n'est malheureusement plus possible.",
   },
   {
-    question: "Quelle photo envoyer pour un objet en sublimation ?",
+    question: "Les frais de port sont-ils offerts ?",
     reponse:
-      "Une photo nette, bien éclairée et cadrée large. Évitez les captures d'écran et les images très compressées : ce qui est flou à l'écran le restera à l'impression. En cas de doute sur votre fichier, envoyez-le nous avant de commander, nous vous dirons ce que ça donnera.",
+      "Oui, à partir de 35 € d'achat. En dessous, les frais d'expédition sont calculés et affichés avant la validation de votre panier. Pour les commandes locales, la remise en main propre est possible et toujours sans frais.",
   },
   {
-    question: "Les attaches-tétines sont-elles conformes aux normes ?",
+    question: "Comment se passe la livraison ?",
     reponse:
-      "Oui. Les perles utilisées sont en silicone de qualité alimentaire sans BPA, et les modèles respectent les longueurs réglementaires pour les articles de puériculture. Comme tout article de ce type, l'attache-tétine doit rester sous la surveillance d'un adulte.",
+      "Les créations sont expédiées par La Poste, ou remises en main propre autour de Péronne. Précisez votre préférence au moment de la commande.",
+  },
+  {
+    question: "Puis-je faire graver n'importe quel prénom ?",
+    reponse:
+      "Oui, les prénoms sont composés en perles-lettres, sans limite de choix. Vérifiez bien l'orthographe avant de valider : la pièce est montée exactement telle que vous l'avez saisie, et une erreur de saisie ne peut pas donner lieu à un échange.",
   },
   {
     question: "Un article personnalisé est-il repris ?",
     reponse:
-      "Le droit de rétractation ne s'applique pas aux articles confectionnés selon vos indications : c'est une exception prévue par la loi pour les produits personnalisés. En revanche, si la création reçue ne correspond pas à votre commande ou arrive abîmée, elle est reprise ou refaite sans frais.",
+      "Le droit de rétractation ne s'applique pas aux articles confectionnés selon vos indications : c'est une exception prévue par la loi pour les produits personnalisés. En revanche, en cas d'erreur de notre part, un produit conforme vous est renvoyé à nos frais. Un colis abîmé doit être signalé sous 48 heures, photos à l'appui.",
+  },
+  {
+    question: "L'attache-tétine peut-elle être laissée à bébé sans surveillance ?",
+    reponse:
+      "Non. Comme tout article de ce type, l'attache-tétine doit être utilisée sous la surveillance d'un adulte. Vérifiez son état avant chaque utilisation, et cessez de l'utiliser au moindre signe d'usure.",
   },
   {
     question: "Proposez-vous des commandes en quantité ?",
     reponse:
-      "Oui, pour des cadeaux d'équipe, des mariages ou des événements. Passez par le formulaire sur mesure en précisant la quantité et la date souhaitée : un tarif dégressif s'applique généralement à partir de dix pièces.",
+      "Oui, pour des cadeaux d'équipe, des mariages ou des événements. Passez par le formulaire sur mesure en précisant la quantité et la date souhaitée.",
   },
   {
     question: "Livrez-vous en dehors de la France ?",
@@ -75,13 +84,7 @@ export default function FaqPage() {
 
       <section className="container-page py-16">
         <div className="max-w-3xl">
-          <ToFill>
-            Vérifier chaque réponse avec la cliente, en particulier les délais,
-            les zones de livraison et la conformité des attaches-tétines. Ces
-            informations engagent l&apos;activité.
-          </ToFill>
-
-          <div className="mt-8 divide-y divide-sand border-y border-sand">
+          <div className="divide-y divide-sand border-y border-sand">
             {faq.map((item) => (
               <details key={item.question} className="group py-5">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-medium text-ink marker:content-none">

@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/layout/page-header";
 import { ProductCard } from "@/components/product/product-card";
-import { getCollections, getProducts } from "@/lib/products";
+import { getProducts } from "@/lib/products";
 import type { Product } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Boutique",
   description:
-    "Toutes les créations personnalisées : perles, sublimation, ours en fleurs et décorations. Fabrication artisanale à la commande.",
+    "Toutes les créations en perles personnalisées : stylos, critériums, attaches-tétines, bracelets, bijoux de téléphone et accessoires. Fabrication artisanale à la commande.",
 };
 
 type SortKey = "nouveautes" | "prix-croissant" | "prix-decroissant";
@@ -37,67 +37,33 @@ function sortProducts(products: Product[], sort: SortKey): Product[] {
 export default async function BoutiquePage({
   searchParams,
 }: {
-  searchParams: Promise<{ univers?: string; tri?: string }>;
+  searchParams: Promise<{ tri?: string }>;
 }) {
   const params = await searchParams;
-  const [products, collections] = await Promise.all([
-    getProducts(),
-    getCollections(),
-  ]);
+  const products = await getProducts();
 
-  const activeCollection = collections.find((c) => c.handle === params.univers);
   const sort: SortKey = SORT_OPTIONS.some((o) => o.key === params.tri)
     ? (params.tri as SortKey)
     : "nouveautes";
 
-  const filtered = activeCollection
-    ? products.filter((p) => p.collection === activeCollection.handle)
-    : products;
-  const visible = sortProducts(filtered, sort);
+  const visible = sortProducts(products, sort);
 
-  /** Conserve le tri quand on change d'univers, et inversement. */
-  const buildHref = (next: { univers?: string; tri?: SortKey }) => {
-    const query = new URLSearchParams();
-    const univers = "univers" in next ? next.univers : params.univers;
-    const tri = next.tri ?? sort;
-    if (univers) query.set("univers", univers);
-    if (tri !== "nouveautes") query.set("tri", tri);
-    const qs = query.toString();
-    return qs ? `/boutique?${qs}` : "/boutique";
-  };
+  const buildHref = (tri: SortKey) =>
+    tri === "nouveautes" ? "/boutique" : `/boutique?tri=${tri}`;
 
   return (
     <>
       <PageHeader
         eyebrow="Boutique"
         title="Toutes les créations"
-        description="Chaque pièce est fabriquée à la commande, dans les couleurs et avec le texte de votre choix. Les délais indiqués démarrent à la validation de votre personnalisation."
+        description="Chaque pièce est fabriquée à la commande, dans les couleurs et avec le texte de votre choix. Le délai indiqué démarre à la validation de votre personnalisation."
       />
 
       <div className="container-page py-10">
         <div className="flex flex-col gap-5 border-b border-sand pb-6 lg:flex-row lg:items-center lg:justify-between">
-          <nav aria-label="Filtrer par univers">
-            <ul className="flex flex-wrap gap-2">
-              <li>
-                <FilterChip
-                  href={buildHref({ univers: undefined })}
-                  active={!activeCollection}
-                >
-                  Tout
-                </FilterChip>
-              </li>
-              {collections.map((collection) => (
-                <li key={collection.handle}>
-                  <FilterChip
-                    href={buildHref({ univers: collection.handle })}
-                    active={activeCollection?.handle === collection.handle}
-                  >
-                    {collection.navLabel}
-                  </FilterChip>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <p className="text-sm text-ink-soft" role="status">
+            {visible.length} création{visible.length > 1 ? "s" : ""}
+          </p>
 
           <nav aria-label="Trier les résultats">
             <ul className="flex flex-wrap items-center gap-2">
@@ -107,7 +73,7 @@ export default async function BoutiquePage({
               {SORT_OPTIONS.map((option) => (
                 <li key={option.key}>
                   <FilterChip
-                    href={buildHref({ tri: option.key })}
+                    href={buildHref(option.key)}
                     active={sort === option.key}
                   >
                     {option.label}
@@ -117,11 +83,6 @@ export default async function BoutiquePage({
             </ul>
           </nav>
         </div>
-
-        <p className="mt-6 text-sm text-ink-soft" role="status">
-          {visible.length} création{visible.length > 1 ? "s" : ""}
-          {activeCollection ? ` dans « ${activeCollection.title} »` : ""}
-        </p>
 
         {visible.length === 0 ? (
           <p className="py-20 text-center text-ink-soft">

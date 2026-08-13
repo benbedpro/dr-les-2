@@ -1,12 +1,9 @@
 import type { MetadataRoute } from "next";
-import { getCollections, getProducts } from "@/lib/products";
+import { getProducts } from "@/lib/products";
 import { site } from "@/lib/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [products, collections] = await Promise.all([
-    getProducts(),
-    getCollections(),
-  ]);
+  const products = await getProducts();
 
   const now = new Date();
 
@@ -29,12 +26,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     ...staticPages,
-    ...collections.map((collection) => ({
-      url: `${site.url}/boutique/${collection.handle}`,
-      lastModified: now,
-      changeFrequency: "weekly" as const,
-      priority: 0.8,
-    })),
     ...products.map((product) => ({
       url: `${site.url}/produit/${product.handle}`,
       lastModified: now,

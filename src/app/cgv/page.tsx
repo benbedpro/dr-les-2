@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/layout/page-header";
 import { Prose, ToFill } from "@/components/ui/prose";
-import { site } from "@/lib/site";
+import { entreprise, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Conditions générales de vente",
@@ -19,17 +19,20 @@ export default function CgvPage() {
       <section className="container-page py-16">
         <Prose>
           <ToFill>
-            Ce texte est une trame de travail, pas un document validé. Il doit
-            être relu et complété par la cliente, idéalement avec un
-            professionnel du droit : les CGV engagent sa responsabilité en cas
-            de litige.
+            Ce texte reprend les conditions indiquées par la créatrice dans son
+            brief, mais il n&apos;a pas été validé par un juriste. Une relecture
+            par un professionnel du droit reste recommandée : les CGV engagent
+            sa responsabilité en cas de litige.
           </ToFill>
 
           <h2>Article 1 — Objet</h2>
           <p>
             Les présentes conditions régissent les ventes de créations
-            artisanales personnalisées réalisées par {site.name} auprès de
-            clients particuliers, via le présent site.
+            artisanales personnalisées réalisées par {entreprise.raisonSociale},
+            entreprise individuelle immatriculée sous le numéro SIRET{" "}
+            {entreprise.siret}, dont le siège est situé {entreprise.adresse},{" "}
+            {entreprise.codePostal} {entreprise.ville}, auprès de clients
+            particuliers, via le présent site.
           </p>
 
           <h2>Article 2 — Produits</h2>
@@ -56,13 +59,17 @@ export default function CgvPage() {
 
           <h2>Article 4 — Prix</h2>
           <p>
-            Les prix sont indiqués en euros toutes taxes comprises, hors frais de
-            livraison. Les frais de livraison sont calculés et affichés avant la
-            validation définitive de la commande.
+            Les prix sont indiqués en euros, hors frais de livraison. TVA non
+            applicable, article 293 B du Code général des impôts : l&apos;activité
+            relève de la franchise en base de TVA.
+          </p>
+          <p>
+            Les frais de livraison sont calculés et affichés avant la validation
+            définitive de la commande. Ils sont offerts à partir de 35 €
+            d&apos;achat.
           </p>
           <ToFill>
-            Préciser le régime de TVA applicable (franchise en base de TVA pour
-            une micro-entreprise, ou taux applicable).
+            Indiquer le tarif d&apos;expédition applicable en dessous de 35 €.
           </ToFill>
 
           <h2>Article 5 — Commande et paiement</h2>
@@ -75,16 +82,17 @@ export default function CgvPage() {
 
           <h2>Article 6 — Délais de fabrication et de livraison</h2>
           <p>
-            Le délai de fabrication est indiqué sur chaque fiche produit et
+            Le délai de fabrication est de {entreprise.delaiFabrication} et
             démarre à la validation du paiement. S&apos;y ajoute le délai
-            d&apos;acheminement du transporteur. Les délais sont donnés à titre
-            indicatif ; un retard raisonnable ne peut donner lieu à annulation ni
-            à indemnité.
+            d&apos;acheminement. Les délais sont donnés à titre indicatif ; un
+            retard raisonnable ne peut donner lieu à annulation ni à indemnité.
           </p>
-          <ToFill>
-            Indiquer le ou les transporteurs utilisés, les zones desservies et la
-            grille tarifaire.
-          </ToFill>
+          <p>
+            Les commandes sont expédiées par La Poste, ou remises en main propre
+            pour les commandes locales. Les envois couvrent la France
+            métropolitaine ; toute autre destination fait l&apos;objet d&apos;un
+            devis préalable.
+          </p>
 
           <h2>Article 7 — Droit de rétractation</h2>
           <p>
@@ -92,19 +100,28 @@ export default function CgvPage() {
             droit de rétractation ne s&apos;applique pas aux biens confectionnés
             selon les spécifications du consommateur ou nettement personnalisés.
             La majorité des créations proposées sur ce site entrent dans ce cadre.
+            Une fois la commande validée et sa fabrication lancée, elle ne peut
+            être ni annulée, ni échangée, ni remboursée, sauf erreur du vendeur.
           </p>
           <p>
-            Pour les articles non personnalisés, le client dispose de quatorze
-            jours à compter de la réception pour exercer son droit de
-            rétractation, les frais de retour restant à sa charge.
+            Pour les articles non personnalisés — le cutter de précision
+            notamment —, le client dispose de quatorze jours à compter de la
+            réception pour exercer son droit de rétractation, les frais de retour
+            restant à sa charge.
           </p>
 
           <h2>Article 8 — Produits non conformes ou endommagés</h2>
           <p>
-            Si la création reçue ne correspond pas à la commande ou arrive
-            endommagée, le client dispose de quatorze jours pour le signaler à{" "}
-            <a href={`mailto:${site.email}`}>{site.email}</a>, photographies à
-            l&apos;appui. La pièce est alors refaite ou remboursée, sans frais.
+            En cas d&apos;erreur de personnalisation imputable au vendeur, un
+            produit conforme est renvoyé à ses frais dans les plus brefs délais.
+          </p>
+          <p>
+            Un produit endommagé pendant le transport doit être signalé dans un
+            délai de quarante-huit heures suivant la réception du colis, à{" "}
+            <a href={`mailto:${site.email}`}>{site.email}</a>, en indiquant le
+            numéro de commande et en joignant des photographies claires du
+            produit et du colis. Après vérification, la pièce est remplacée ou
+            réparée.
           </p>
 
           <h2>Article 9 — Garanties légales</h2>
@@ -128,8 +145,9 @@ export default function CgvPage() {
             judiciaire.
           </p>
           <ToFill>
-            Indiquer les coordonnées du médiateur de la consommation auprès
-            duquel la cliente a adhéré.
+            Adhérer à un médiateur de la consommation, puis indiquer ici ses
+            coordonnées. L&apos;adhésion est obligatoire et n&apos;est pas encore
+            faite.
           </ToFill>
         </Prose>
       </section>

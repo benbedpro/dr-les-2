@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/layout/page-header";
 import { ContactForm } from "@/components/forms/contact-form";
 import { Media } from "@/components/ui/media";
+import { getFeaturedProducts } from "@/lib/products";
 
 export const metadata: Metadata = {
   title: "Demande sur mesure",
   description:
-    "Décrivez votre projet personnalisé : arceau de naissance, cadeau d'équipe, décoration d'événement. Réponse sous 48 heures ouvrées.",
+    "Décrivez votre projet personnalisé : cadeau de naissance, cadeau d'équipe, souvenir d'événement, commande en quantité.",
 };
 
 const etapes = [
@@ -27,13 +28,18 @@ const etapes = [
   },
 ];
 
-export default function SurMesurePage() {
+export default async function SurMesurePage() {
+  // Deuxième pièce mise en avant : le visuel de la page d'accueil montre déjà
+  // la première, autant ne pas répéter la même photo d'un onglet à l'autre.
+  const vedettes = await getFeaturedProducts(2);
+  const visuel = vedettes[1]?.images[0] ?? vedettes[0]?.images[0];
+
   return (
     <>
       <PageHeader
         eyebrow="Sur mesure"
         title="Votre projet, de zéro"
-        description="Une idée qui ne rentre dans aucune case ? C'est souvent là que les plus belles pièces naissent. Décrivez-la, on s'occupe du reste."
+        description="Une idée qui ne rentre dans aucune case ? C'est souvent là que les plus belles pièces naissent. Décrivez-la, on s'occupe du reste. Comptez 15 jours à 3 semaines de fabrication une fois le projet validé."
       />
 
       <section className="container-page py-16 md:py-20">
@@ -64,32 +70,25 @@ export default function SurMesurePage() {
               dans la bonne direction dès le départ.
             </p>
 
-            <div className="relative mt-8 hidden aspect-[4/3] overflow-hidden rounded-card lg:block">
-              <Media
-                image={{
-                  url: "/placeholders/fleurs-2.svg",
-                  alt: "Exemple de création sur mesure",
-                  width: 1000,
-                  height: 1000,
-                }}
-                sizes="(min-width: 1024px) 40vw, 100vw"
-              />
-            </div>
+            {visuel && (
+              <div className="relative mt-8 hidden aspect-[4/3] overflow-hidden rounded-card lg:block">
+                <Media image={visuel} sizes="(min-width: 1024px) 40vw, 100vw" />
+              </div>
+            )}
           </div>
 
           <div className="rounded-card border border-sand bg-cream p-6 md:p-8">
             <ContactForm
               sujets={[
-                "Arceau de naissance",
-                "Ours en fleurs",
-                "Décoration d'événement",
+                "Cadeau de naissance",
+                "Cadeau d'équipe",
+                "Souvenir d'événement",
                 "Commande en quantité",
                 "Créations en perles",
-                "Sublimation",
                 "Autre projet",
               ]}
               messageLabel="Décrivez votre projet"
-              messagePlaceholder="Ex. : un arceau de naissance dans les tons rose et beige, avec le prénom Léa, pour le 15 septembre."
+              messagePlaceholder="Ex. : dix bracelets dans les tons rose et beige, avec un prénom sur chacun, pour le 15 septembre."
             />
           </div>
         </div>

@@ -3,6 +3,7 @@ import { PageHeader } from "@/components/layout/page-header";
 import { ButtonLink } from "@/components/ui/button";
 import { Media } from "@/components/ui/media";
 import { ToFill } from "@/components/ui/prose";
+import { getFeaturedProducts } from "@/lib/products";
 
 export const metadata: Metadata = {
   title: "À propos",
@@ -10,7 +11,10 @@ export const metadata: Metadata = {
     "L'histoire de l'atelier : des créations personnalisées faites main, pensées une par une, pour marquer les moments qui comptent.",
 };
 
-export default function AProposPage() {
+export default async function AProposPage() {
+  const [vedette] = await getFeaturedProducts(1);
+  const visuel = vedette?.images[0];
+
   return (
     <>
       <PageHeader
@@ -20,18 +24,15 @@ export default function AProposPage() {
       />
 
       <section className="container-page grid gap-12 py-16 md:py-20 lg:grid-cols-2 lg:gap-16">
-        <div className="relative aspect-[4/5] overflow-hidden rounded-card">
-          <Media
-            image={{
-              url: "/placeholders/perles-2.svg",
-              alt: "L'atelier et ses créations",
-              width: 1000,
-              height: 1000,
-            }}
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            priority
-          />
-        </div>
+        {visuel && (
+          <div className="relative aspect-[4/5] overflow-hidden rounded-card">
+            <Media
+              image={visuel}
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              priority
+            />
+          </div>
+        )}
 
         <div className="space-y-5 text-sm leading-relaxed text-ink-soft lg:pt-6">
           <h2 className="font-display text-2xl text-ink">
@@ -52,18 +53,18 @@ export default function AProposPage() {
           </ToFill>
 
           <h2 className="pt-4 font-display text-2xl text-ink">
-            Trois techniques, une même exigence
+            Une perle après l&apos;autre
           </h2>
           <p>
-            Les perles se montent une à une, à la main. La sublimation demande
-            de la précision : le moindre décalage se voit sur le rendu final. Les
-            ours en fleurs, eux, réclament de la patience — plusieurs centaines
-            de roses posées et collées une par une.
+            Tout se monte à la main, perle après perle : les lettres du prénom,
+            la perle 3D qui donne le thème, puis l&apos;assortiment qui vient
+            équilibrer l&apos;ensemble. C&apos;est ce dernier réglage, invisible
+            sur le papier, qui fait qu&apos;une pièce tombe juste ou non.
           </p>
           <p>
             Rien n&apos;est fabriqué à l&apos;avance. Chaque commande part en
-            production une fois vos choix connus, ce qui explique les délais
-            annoncés sur chaque fiche produit.
+            production une fois vos choix connus, ce qui explique le délai de 15
+            jours à 3 semaines annoncé sur chaque fiche.
           </p>
 
           <h2 className="pt-4 font-display text-2xl text-ink">
